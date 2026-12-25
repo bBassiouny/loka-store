@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOKA | عالم ألعاب الأطفال والطلاب</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              cairo: ['Cairo', 'sans-serif'],
+            },
+            colors: {
+              loka: {
+                sky: '#0EA5E9',
+                blue: '#0284C7',
+                sun: '#F59E0B',
+                coral: '#F43F5E',
+                mint: '#10B981',
+                purple: '#8B5CF6',
+                bg: '#F0F9FF',
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F0F9FF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .sky-gradient {
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);
+    }
+    .sun-gradient {
+      background: linear-gradient(135deg, #FBBF24 0%, #F97316 100%);
+    }
+    .coral-gradient {
+      background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%);
+    }
+    .mint-gradient {
+      background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-kenburns {
+      animation: kenBurns 12s ease-in-out infinite;
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(14, 165, 233, 0.22);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes shineSweep {
+      0% { left: -100%; }
+      100% { left: 150%; }
+    }
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: shineSweep 3.5s infinite;
+    }
+    .toy-card-3d {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .toy-card-3d:hover {
+      transform: translateY(-8px) scale(1.02) rotate(-1deg);
+      box-shadow: 0 25px 40px -12px rgba(14, 165, 233, 0.28);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #E0F2FE; }
+    ::-webkit-scrollbar-thumb { background: #38BDF8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284C7; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="sky-gradient text-white text-xs sm:text-sm py-2 px-4 text-center font-bold flex flex-wrap items-center justify-center gap-2 shadow-sm">
+    <span>🎒 توصيل مجاني وسريع لجميع الفصول الدراسية!</span>
+    <span class="hidden sm:inline opacity-60">|</span>
+    <span>استخدم كود الخصم:</span>
+    <button onclick="copyCoupon('LOKA10')" class="bg-white/20 hover:bg-white/30 px-2.5 py-0.5 rounded-full font-black tracking-wider transition cursor-pointer">
+      LOKA10 📋
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl sun-gradient flex items-center justify-center text-white text-xl sm:text-2xl font-black shadow-md group-hover:scale-105 transition">
+          🧸
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black text-sky-600 tracking-tight leading-none">LOKA</div>
+          <div class="text-[10px] sm:text-xs font-bold text-amber-500">عالم ألعاب الطلاب</div>
+        </div>
+      </a>
+
+      <!-- Search Bar (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="ابحث عن لعبة، مكعبات، روبوت..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-sky-50 border border-sky-200 focus:border-sky-400 focus:bg-white focus:outline-none text-sm font-bold text-slate-700 transition" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sky-400">🔍</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAdminLogin()" class="px-3 sm:px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-black transition flex items-center gap-1.5 cursor-pointer">
+          <span>🛡️</span>
+          <span class="hidden sm:inline">لوحة الإدارة</span>
+        </button>
+        <button onclick="toggleCart(true)" class="relative px-3.5 sm:px-5 py-2 rounded-xl sun-gradient text-white text-xs sm:text-sm font-black shadow-md hover:opacity-95 transition flex items-center gap-2 cursor-pointer">
+          <span>🛒</span>
+          <span class="hidden sm:inline">السلة</span>
+          <span id="cart-badge" class="bg-white text-orange-600 text-[11px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1">
+
+    <!-- Hero Section (World-Class Animated Kids Theme) -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-sky-200 via-indigo-50 to-amber-100 pt-10 pb-14 sm:pt-14 sm:pb-20">
+      <!-- Animated Decorative Blobs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-400/25 blur-3xl animate-float-slow"></div>
+      <div class="pointer-events-none absolute bottom-0 -left-20 w-80 h-80 rounded-full bg-amber-400/25 blur-3xl animate-float" style="animation-delay:1.5s"></div>
+      <div class="pointer-events-none absolute top-1/2 left-1/3 w-48 h-48 rounded-full bg-pink-400/20 blur-2xl animate-float-slow" style="animation-delay:2.5s"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center relative z-10">
+        <!-- Hero Text -->
+        <div class="space-y-5 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border-2 border-amber-300 text-amber-600 text-xs font-black shadow-sm">
+            <span class="animate-bounce">🌟</span>
+            <span>عالم LOKA السحري لألعاب الطلاب</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.2]">
+            العب، اكتشف،<br />
+            وابتكر <span class="text-transparent bg-clip-text bg-gradient-to-l from-sky-500 via-purple-500 to-pink-500">عالمك الخاص</span>
+            مع <span class="text-amber-500 drop-shadow-sm">LOKA</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-700 font-bold max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            أكبر تشكيلة من ألعاب الذكاء، المكعبات، الروبوتات، والفنون المصممة لإشعال خيال الأطفال. اطلب لعبتك الآن باسمك واسم فصلك المدرسي واستلمها بكل سعادة!
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a href="#products-section" class="btn-shine px-7 py-4 rounded-2xl sky-gradient text-white font-black text-sm shadow-xl shadow-sky-300/60 hover:scale-105 transition">
+              ابدأ المغامرة والتسوق 🚀
+            </a>
+            <button onclick="copyCoupon('LOKA10')" class="px-6 py-4 rounded-2xl bg-white border-2 border-amber-400 text-amber-600 font-black text-sm hover:bg-amber-50 hover:scale-105 transition shadow-md cursor-pointer">
+              انسخ كود الخصم 10% 🎁
+            </button>
+          </div>
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md mx-auto lg:mx-0">
+            <div class="bg-white/90 backdrop-blur rounded-2xl p-3 text-center border-2 border-sky-100 shadow-sm hover:-translate-y-1 transition">
+              <div class="text-lg font-black text-sky-600">100%</div>
+              <div class="text-[11px] font-bold text-slate-500">آمنة للأطفال</div>
+            </div>
+            <div class="bg-white/90 backdrop-blur rounded-2xl p-3 text-center border-2 border-amber-100 shadow-sm hover:-translate-y-1 transition">
+              <div class="text-lg font-black text-amber-500">مجاناً</div>
+              <div class="text-[11px] font-bold text-slate-500">توصيل للفصل</div>
+            </div>
+            <div class="bg-white/90 backdrop-blur rounded-2xl p-3 text-center border-2 border-emerald-100 shadow-sm hover:-translate-y-1 transition">
+              <div class="text-lg font-black text-emerald-500">+500</div>
+              <div class="text-[11px] font-bold text-slate-500">طالب سعيد</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="relative flex justify-center items-center">
+          <div class="relative w-full max-w-lg rounded-[2.5rem] overflow-hidden shadow-2xl border-[6px] border-white bg-sky-200 aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=900&q=80"
+                 onerror="this.src='https://placehold.co/800x600/0EA5E9/FFFFFF?text=LOKA+Kids+Toys'"
+                 alt="ألعاب أطفال"
+                 class="w-full h-full object-cover animate-kenburns" />
+            <div class="absolute inset-0 bg-gradient-to-t from-indigo-900/45 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 right-4 left-4 bg-white/95 backdrop-blur rounded-2xl p-3.5 flex items-center justify-between shadow-xl">
+              <div>
+                <div class="text-xs font-black text-sky-600">مجموعة الأبطال والمبدعين 2026</div>
+                <div class="text-[11px] font-bold text-slate-500">مكعبات • روبوتات • ألعاب ذكاء • فنون</div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl coral-gradient text-white text-xs font-black animate-pulse">الأكثر طلباً ✨</span>
+            </div>
+          </div>
+          <!-- Floating Toy Icons -->
+          <div class="hidden sm:flex absolute -top-5 -right-3 w-16 h-16 rounded-2xl bg-white shadow-xl items-center justify-center text-3xl animate-float border-2 border-sky-100">🚀</div>
+          <div class="hidden sm:flex absolute -bottom-5 -left-3 w-16 h-16 rounded-2xl bg-white shadow-xl items-center justify-center text-3xl animate-float-slow border-2 border-amber-100">🧩</div>
+          <div class="hidden sm:flex absolute top-1/2 -right-6 w-12 h-12 rounded-2xl bg-white shadow-lg items-center justify-center text-2xl animate-float" style="animation-delay: 1.8s;">🤖</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Marquee Ribbon -->
+    <div class="overflow-hidden bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white py-2.5 shadow-inner border-y-2 border-white/50">
+      <div class="marquee-track gap-10 font-black text-xs sm:text-sm tracking-wide">
+        <span>🎉 خصم 10% بكود LOKA10</span>
+        <span>•</span>
+        <span>🎒 توصيل مجاني وسريع لجميع الفصول الدراسية</span>
+        <span>•</span>
+        <span>🛡️ خامات آمنة ومطابقة للمعايير العالمية</span>
+        <span>•</span>
+        <span>🎁 هدايا مميزة لأعياد الميلاد والتفوق</span>
+        <span>•</span>
+        <span>🎉 خصم 10% بكود LOKA10</span>
+        <span>•</span>
+        <span>🎒 توصيل مجاني وسريع لجميع الفصول الدراسية</span>
+        <span>•</span>
+        <span>🛡️ خامات آمنة ومطابقة للمعايير العالمية</span>
+      </div>
+    </div>
+
+    <!-- Bento Grid Categories -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-xl sm:text-2xl font-black text-slate-800">تسوق حسب القسم 🎯</h2>
+        <button onclick="setCategory('الكل')" class="text-xs sm:text-sm font-black text-sky-600 hover:underline cursor-pointer">عرض الكل ←</button>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="setCategory('مكعبات وبناء')" class="toy-card-3d bg-gradient-to-br from-sky-400 to-blue-600 text-white rounded-3xl p-5 text-right shadow-lg cursor-pointer">
+          <div class="text-4xl mb-2">🧱</div>
+          <div class="font-black text-base">مكعبات وبناء</div>
+          <div class="text-xs text-sky-100 font-bold">تنمية الذكاء الهندسي</div>
+        </button>
+        <button onclick="setCategory('روبوتات وعلوم')" class="toy-card-3d bg-gradient-to-br from-amber-400 to-orange-500 text-white rounded-3xl p-5 text-right shadow-lg cursor-pointer">
+          <div class="text-4xl mb-2">🤖</div>
+          <div class="font-black text-base">روبوتات وعلوم</div>
+          <div class="text-xs text-amber-100 font-bold">استكشاف وتكنولوجيا</div>
+        </button>
+        <button onclick="setCategory('ألعاب تعليمية')" class="toy-card-3d bg-gradient-to-br from-emerald-400 to-teal-600 text-white rounded-3xl p-5 text-right shadow-lg cursor-pointer">
+          <div class="text-4xl mb-2">🧩</div>
+          <div class="font-black text-base">ألعاب تعليمية</div>
+          <div class="text-xs text-emerald-100 font-bold">تفكير وحل مشكلات</div>
+        </button>
+        <button onclick="setCategory('هدايا وفنون')" class="toy-card-3d bg-gradient-to-br from-rose-400 to-pink-600 text-white rounded-3xl p-5 text-right shadow-lg cursor-pointer">
+          <div class="text-4xl mb-2">🎨</div>
+          <div class="font-black text-base">هدايا وفنون</div>
+          <div class="text-xs text-rose-100 font-bold">إبداع وألوان</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Magic Flash Deal Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-l from-purple-600 via-indigo-600 to-sky-500 text-white p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-2 text-center md:text-right">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-black">⚡ عرض سحري لفترة محدودة</span>
+          <h3 class="text-2xl sm:text-3xl font-black">خصم 10% إضافي على كل الطلبات المدرسية!</h3>
+          <p class="text-xs sm:text-sm font-bold text-indigo-100">استخدم كود <span class="bg-white text-indigo-700 px-2 py-0.5 rounded-lg font-black">LOKA10</span> داخل السلة قبل انتهاء العد التنازلي.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/20 backdrop-blur rounded-2xl px-4 py-3 text-center min-w-[68px]">
+            <div id="deal-hours" class="text-2xl font-black">05</div>
+            <div class="text-[10px] font-bold">ساعة</div>
+          </div>
+          <div class="bg-white/20 backdrop-blur rounded-2xl px-4 py-3 text-center min-w-[68px]">
+            <div id="deal-mins" class="text-2xl font-black">42</div>
+            <div class="text-[10px] font-bold">دقيقة</div>
+          </div>
+          <div class="bg-white/20 backdrop-blur rounded-2xl px-4 py-3 text-center min-w-[68px]">
+            <div id="deal-secs" class="text-2xl font-black">19</div>
+            <div class="text-[10px] font-bold">ثانية</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">أحدث ألعاب LOKA 🌟</h2>
+          <p class="text-xs sm:text-sm font-bold text-slate-500">اختر لعبتك المفضلة وأضفها للسلة</p>
+        </div>
+
+        <!-- Mobile Search -->
+        <div class="md:hidden w-full">
+          <input id="search-input-mobile" type="text" oninput="syncSearch(this.value)" placeholder="ابحث عن لعبة..."
+            class="w-full px-4 py-2.5 rounded-2xl bg-white border border-sky-200 text-sm font-bold" />
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <div id="category-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- Why Parents Trust Us -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="bg-white rounded-[2rem] border border-sky-100 p-6 sm:p-10 shadow-sm">
+        <h2 class="text-2xl font-black text-center text-slate-900 mb-8">لماذا يختار الطلاب والآباء LOKA؟ 💛</h2>
+        <div class="grid sm:grid-cols-3 gap-6 text-center">
+          <div class="p-4 rounded-2xl bg-sky-50">
+            <div class="text-3xl mb-2">🛡️</div>
+            <h3 class="font-black text-slate-800 mb-1">جودة وأمان عالمي</h3>
+            <p class="text-xs font-bold text-slate-500">جميع الألعاب مصنوعة من خامات آمنة ومطابقة لمعايير السلامة.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50">
+            <div class="text-3xl mb-2">🏫</div>
+            <h3 class="font-black text-slate-800 mb-1">توصيل مباشر للفصل</h3>
+            <p class="text-xs font-bold text-slate-500">اطلب باسمك واسم الكلاس المدرسي واستلم لعبتك بسهولة.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50">
+            <div class="text-3xl mb-2">💰</div>
+            <h3 class="font-black text-slate-800 mb-1">أسعار مميزة وعروض</h3>
+            <p class="text-xs font-bold text-slate-500">خصومات مستمرة للطلاب وكود خصم LOKA10.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-sky-100 py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🧸</span>
+        <span class="text-xl font-black text-sky-600">LOKA</span>
+        <span class="text-xs font-bold text-slate-400">© 2026 جميع الحقوق محفوظة</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs font-bold text-slate-500">
+        <button onclick="openAdminLogin()" class="hover:text-sky-600 cursor-pointer">لوحة الإدارة</button>
+        <span>•</span>
+        <span>خدمة طلاب المدرسة</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" onclick="toggleCart(false)"></div>
+    <div class="absolute top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="p-5 border-b border-sky-100 flex items-center justify-between bg-sky-50">
+        <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+          <span>🛒</span> سلة المشتريات
+        </h3>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-white text-slate-500 hover:text-rose-500 font-black shadow-sm cursor-pointer">✕</button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <!-- Checkout Form -->
+      <div class="p-5 border-t border-sky-100 bg-sky-50/70 space-y-3">
+        <!-- Coupon -->
+        <div class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="كود الخصم (LOKA10)"
+            class="flex-1 px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold uppercase" />
+          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-black hover:bg-slate-900 cursor-pointer">تطبيق</button>
+        </div>
+
+        <!-- Student Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input id="student-name" type="text" placeholder="اسم الطالب بالكامل *"
+            class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+          <input id="student-class" type="text" placeholder="اسم الكلاس المدرسي (مثال: 4A) *"
+            class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+        </div>
+
+        <!-- Summary -->
+        <div class="bg-white rounded-2xl p-3 border border-sky-100 space-y-1 text-xs font-bold">
+          <div class="flex justify-between text-slate-500">
+            <span>المجموع الفرعي:</span>
+            <span id="cart-subtotal">0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-emerald-600">
+            <span>الخصم:</span>
+            <span id="cart-discount">0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-sky-600">
+            <span>التوصيل للفصل المدرسي:</span>
+            <span>مجاني 🎒</span>
+          </div>
+          <div class="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-sky-100">
+            <span>الإجمالي المطلوب:</span>
+            <span id="cart-total">0 ج.م</span>
+          </div>
+        </div>
+
+        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-2xl sun-gradient text-white font-black text-sm shadow-lg hover:opacity-95 transition cursor-pointer">
+          تأكيد وإرسال الطلب ✅
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Gallery Modal -->
+  <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="closeProductDetail()"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl z-10 p-5 sm:p-6">
+      <button onclick="closeProductDetail()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-black cursor-pointer">✕</button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="closeAdminLogin()"></div>
+    <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl z-10 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl sky-gradient text-white text-2xl flex items-center justify-center shadow-md">🛡️</div>
+      <div>
+        <h3 class="text-xl font-black text-slate-800">دخول لوحة الإدارة</h3>
+        <p class="text-xs font-bold text-slate-500 mt-1">خاصة بالأدمن فقط</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-right">
+        <input id="admin-user" type="text" placeholder="اسم المستخدم" required
+          class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sm font-bold" />
+        <input id="admin-pass" type="password" placeholder="كلمة المرور" required
+          class="w-full px-4 py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sm font-bold" />
+        <button type="submit" class="w-full py-3 rounded-xl sky-gradient text-white font-black text-sm shadow cursor-pointer">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-100 overflow-y-auto">
+    <!-- Admin Topbar -->
+    <div class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl sky-gradient text-white flex items-center justify-center font-black">🛡️</div>
+        <div>
+          <h2 class="text-lg font-black text-slate-900">لوحة إدارة LOKA</h2>
+          <p class="text-[11px] font-bold text-slate-500">إدارة المنتجات، الصور، الطلبات، والأرباح</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openProductForm()" class="px-4 py-2 rounded-xl mint-gradient text-white text-xs font-black shadow cursor-pointer">+ إضافة منتج</button>
+        <button onclick="closeAdminPanel()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black hover:bg-slate-300 cursor-pointer">العودة للمتجر</button>
+        <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-600 text-xs font-black hover:bg-rose-200 cursor-pointer">تسجيل خروج</button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-8 space-y-8">
+
+      <!-- Profit & Sales Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500 mb-1">إجمالي المبيعات</div>
+          <div id="stat-sales" class="text-2xl font-black text-sky-600">0 ج.م</div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500 mb-1">إجمالي التكلفة الحقيقية</div>
+          <div id="stat-cost" class="text-2xl font-black text-slate-700">0 ج.م</div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-emerald-200 bg-emerald-50/40 shadow-sm">
+          <div class="text-xs font-bold text-emerald-700 mb-1">صافي الأرباح (البيع - الحقيقي)</div>
+          <div id="stat-profit" class="text-2xl font-black text-emerald-600">0 ج.م</div>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-amber-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500 mb-1">عدد الطلبات (المنفذة / الكل)</div>
+          <div id="stat-orders" class="text-2xl font-black text-amber-500">0 / 0</div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Product Form -->
+      <form id="admin-product-form" onsubmit="saveProduct(event)" class="hidden bg-sky-50 border-2 border-sky-200 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h3 id="prod-form-title" class="text-base font-black text-slate-800">إضافة منتج جديد</h3>
+          <button type="button" onclick="closeProductForm()" class="text-xs font-black text-rose-500 cursor-pointer">إغلاق ✕</button>
+        </div>
+        <input type="hidden" id="prod-id" />
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input id="prod-name" type="text" required placeholder="اسم المنتج *" class="px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+          <select id="prod-category" class="px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold">
+            <option value="مكعبات وبناء">مكعبات وبناء</option>
+            <option value="روبوتات وعلوم">روبوتات وعلوم</option>
+            <option value="ألعاب تعليمية">ألعاب تعليمية</option>
+            <option value="هدايا وفنون">هدايا وفنون</option>
+          </select>
+          <input id="prod-age" type="text" placeholder="العمر المناسب (مثال: 6+)" class="px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+          <input id="prod-badge" type="text" placeholder="شارة (مثال: جديد، الأكثر مبيعاً)" class="px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+        </div>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-black text-rose-600 mb-1">السعر الحقيقي / التكلفة (سري للأدمن فقط) *</label>
+            <input id="prod-cost" type="number" step="0.01" required placeholder="مثال: 150" class="w-full px-3 py-2.5 rounded-xl border border-rose-200 bg-white text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-black text-emerald-600 mb-1">سعر البيع (يظهر للعميل فقط) *</label>
+            <input id="prod-price" type="number" step="0.01" required placeholder="مثال: 250" class="w-full px-3 py-2.5 rounded-xl border border-emerald-200 bg-white text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-black text-slate-500 mb-1">السعر قبل الخصم (اختياري)</label>
+            <input id="prod-oldprice" type="number" step="0.01" placeholder="مثال: 300" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white text-xs font-bold" />
+          </div>
+        </div>
+        <textarea id="prod-desc" rows="2" placeholder="وصف تفصيلي للمنتج..." class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold"></textarea>
+
+        <!-- Upload Images from Computer -->
+        <div class="bg-white border-2 border-dashed border-sky-300 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-black text-slate-800">رفع صور المنتج من الكمبيوتر 💻</div>
+              <div class="text-[11px] text-slate-500 font-bold">يمكنك اختيار صورة واحدة أو عدة صور معاً (يتم ضغطها تلقائياً)</div>
+            </div>
+            <label class="px-4 py-2 rounded-xl sky-gradient text-white text-xs font-black shadow cursor-pointer hover:opacity-95 transition">
+              + اختيار صور من الجهاز
+              <input id="prod-files" type="file" accept="image/*" multiple onchange="handleProductFiles(event)" class="hidden" />
+            </label>
+          </div>
+          <div id="prod-images-preview" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <textarea id="prod-images" rows="2" placeholder="أو أضف روابط صور خارجية (اختياري — رابط في كل سطر)" class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-mono" dir="ltr"></textarea>
+
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeProductForm()" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-black cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-6 py-2 rounded-xl sky-gradient text-white text-xs font-black shadow cursor-pointer">حفظ المنتج 💾</button>
+        </div>
+      </form>
+
+      <!-- Admin Products Table -->
+      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-black text-slate-800">إدارة المنتجات والمخزون</h3>
+          <span id="admin-products-count" class="text-xs font-bold text-slate-500">0 منتج</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-50 text-slate-500 font-black border-b border-slate-100">
+              <tr>
+                <th class="p-3">المنتج</th>
+                <th class="p-3">القسم</th>
+                <th class="p-3 text-rose-600">السعر الحقيقي</th>
+                <th class="p-3 text-emerald-600">سعر البيع</th>
+                <th class="p-3 text-sky-600">الربح/قطعة</th>
+                <th class="p-3">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-body" class="divide-y divide-slate-100 font-bold"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Orders Table -->
+      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+          <h3 class="font-black text-slate-800">طلبات طلاب المدرسة</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="bg-slate-50 text-slate-500 font-black border-b border-slate-100">
+              <tr>
+                <th class="p-3">رقم الطلب</th>
+                <th class="p-3">اسم الطالب</th>
+                <th class="p-3">الكلاس المدرسي</th>
+                <th class="p-3">المنتجات</th>
+                <th class="p-3">سعر البيع</th>
+                <th class="p-3 text-emerald-600">صافي الربح</th>
+                <th class="p-3">الحالة</th>
+                <th class="p-3">تنفيذ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-body" class="divide-y divide-slate-100 font-bold"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] hidden bg-slate-900 text-white px-5 py-3 rounded-2xl text-xs font-black shadow-2xl"></div>
+
+  <script>
+    // ====== Default Data ======
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'مجموعة المكعبات الذكية 120 قطعة',
+        category: 'مكعبات وبناء',
+        age: '4+',
+        badge: 'الأكثر مبيعاً',
+        costPrice: 180,
+        price: 290,
+        oldPrice: 350,
+        description: 'مكعبات ملونة آمنة تساعد الطفل على بناء الأشكال الهندسية وتنمية مهارات التركيز والإبداع.',
+        images: [
+          'https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=700&q=80'
+        ]
+      },
+      {
+        id: 'p2',
+        name: 'روبوت الاستكشاف التعليمي',
+        category: 'روبوتات وعلوم',
+        age: '7+',
+        badge: 'جديد',
+        costPrice: 320,
+        price: 495,
+        oldPrice: 580,
+        description: 'روبوت تفاعلي ممتع يعرّف الطلاب على أساسيات البرمجة والعلوم بطريقة مسلية.',
+        images: [
+          'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=700&q=80'
+        ]
+      },
+      {
+        id: 'p3',
+        name: 'بازل خريطة العالم الخشبي',
+        category: 'ألعاب تعليمية',
+        age: '5+',
+        badge: 'تعليمي',
+        costPrice: 110,
+        price: 190,
+        oldPrice: 0,
+        description: 'لوحة بازل خشبية فاخرة لتعلم القارات والدول بألوان جذابة.',
+        images: [
+          'https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=700&q=80'
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'حقيبة الألوان والفنون المتكاملة',
+        category: 'هدايا وفنون',
+        age: '4+',
+        badge: 'هدية مثالية',
+        costPrice: 140,
+        price: 240,
+        oldPrice: 290,
+        description: 'مجموعة رسم وتلوين شاملة تضم ألوان خشبية ومائية وباستيل في حقيبة أنيقة.',
+        images: [
+          'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80'
+        ]
+      }
+    ];
+
+    const CATEGORIES = ['الكل', 'مكعبات وبناء', 'روبوتات وعلوم', 'ألعاب تعليمية', 'هدايا وفنون'];
+
+    // ====== State ======
+    let PRODUCTS = loadStorage('loka_products', DEFAULT_PRODUCTS);
+    let orders = loadStorage('loka_orders', []);
+    let cart = loadStorage('loka_cart', []);
+    let activeCategory = 'الكل';
+    let appliedCoupon = '';
+    let isAdminLoggedIn = sessionStorage.getItem('loka_admin_auth') === 'true';
+    let uploadedProductImages = [];
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw === null || raw === undefined || raw === '') return fallback;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch (e) {
+        console.warn('Storage read error:', key, e);
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (e) {
+        console.error('Storage write error:', key, e);
+        showToast('تعذر الحفظ الدائم في المتصفح (قد تكون الصور كبيرة جداً). قلل عدد أو حجم الصور.');
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function copyCoupon(code) {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(`تم نسخ كود الخصم: ${code} 🎉`);
+    }
+
+    function getPrimaryImg(p) {
+      if (p.images && p.images.length > 0 && p.images[0]) return p.images[0];
+      return 'https://placehold.co/600x450/0EA5E9/FFFFFF?text=LOKA';
+    }
+
+    // ====== Storefront Rendering ======
+    function renderCategoryFilters() {
+      const box = document.getElementById('category-filters');
+      if (!box) return;
+      box.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer ${
+          active
+            ? 'sky-gradient text-white shadow-md'
+            : 'bg-white text-slate-600 border border-sky-100 hover:bg-sky-50'
+        }">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderProducts();
+    }
+
+    function syncSearch(val) {
+      const desktop = document.getElementById('search-input');
+      if (desktop) desktop.value = val;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      if (!grid) return;
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-10 text-center text-slate-500 font-bold border border-sky-100">لا توجد منتجات مطابقة لبحثك حالياً 🎈</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const img = getPrimaryImg(p);
+        const imgCount = (p.images || []).length;
+        return `
+          <div class="bg-white rounded-3xl border border-sky-100 overflow-hidden shadow-sm card-hover flex flex-col">
+            <div class="relative aspect-[4/3] bg-sky-50 overflow-hidden cursor-pointer" onclick="openProductDetail('${p.id}')">
+              <img src="${img}" onerror="this.src='https://placehold.co/600x450/0EA5E9/FFFFFF?text=LOKA'" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              ${p.badge ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-xl coral-gradient text-white text-[10px] font-black shadow">${p.badge}</span>` : ''}
+              ${imgCount > 1 ? `<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-lg bg-slate-900/70 text-white text-[10px] font-bold">📷 ${imgCount}</span>` : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-bold text-sky-600 mb-1">
+                  <span>${p.category}</span>
+                  <span class="text-slate-400">عمر ${p.age || '4+'}</span>
+                </div>
+                <h3 onclick="openProductDetail('${p.id}')" class="font-black text-slate-900 text-sm cursor-pointer hover:text-sky-600 transition">${p.name}</h3>
+                <p class="text-[11px] text-slate-500 font-bold line-clamp-2 mt-1">${p.description || ''}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-sky-50">
+                <div>
+                  <div class="text-base font-black text-sky-600">${p.price} ج.م</div>
+                  ${p.oldPrice > p.price ? `<div class="text-[10px] text-slate-400 line-through font-bold">${p.oldPrice} ج.م</div>` : ''}
+                </div>
+                <button onclick="addToCart('${p.id}')" class="px-3.5 py-2 rounded-xl sun-gradient text-white text-xs font-black shadow hover:opacity-95 transition cursor-pointer">
+                  + أضف للسلة
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const imgs = (p.images && p.images.length) ? p.images : [getPrimaryImg(p)];
+      const box = document.getElementById('product-detail-content');
+      box.innerHTML = `
+        <div class="grid sm:grid-cols-2 gap-5 items-start">
+          <div class="space-y-2">
+            <img id="detail-main-img" src="${imgs[0]}" class="w-full aspect-square object-cover rounded-2xl border border-sky-100" />
+            ${imgs.length > 1 ? `
+              <div class="flex flex-wrap gap-2">
+                ${imgs.map(src => `<img src="${src}" onclick="document.getElementById('detail-main-img').src='${src}'" class="w-14 h-14 object-cover rounded-xl border-2 border-sky-100 hover:border-sky-500 cursor-pointer" />`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="space-y-3 text-right">
+            <div class="text-xs font-black text-sky-600">${p.category} • عمر ${p.age || '4+'}</div>
+            <h3 class="text-xl font-black text-slate-900">${p.name}</h3>
+            <p class="text-xs font-bold text-slate-600 leading-relaxed">${p.description || ''}</p>
+            <div class="flex items-baseline gap-2 pt-2">
+              <span class="text-2xl font-black text-sky-600">${p.price} ج.م</span>
+              ${p.oldPrice > p.price ? `<span class="text-sm text-slate-400 line-through font-bold">${p.oldPrice} ج.م</span>` : ''}
+            </div>
+            <button onclick="addToCart('${p.id}'); closeProductDetail();" class="w-full py-3 rounded-2xl sun-gradient text-white font-black text-sm shadow-lg cursor-pointer mt-2">
+              إضافة للسلة 🛒
+            </button>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('product-detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductDetail() {
+      const modal = document.getElementById('product-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ====== Cart & Checkout ======
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, costPrice: Number(p.costPrice || 0), img: getPrimaryImg(p), qty: 1 });
+      }
+      saveStorage('loka_cart', cart);
+      renderCart();
+      showToast(`تمت إضافة "${p.name}" للسلة 🛒`);
+    }
+
+    function updateCartQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveStorage('loka_cart', cart);
+      renderCart();
+    }
+
+    function toggleCart(open) {
+      const modal = document.getElementById('cart-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        renderCart();
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById('coupon-input').value || '').trim().toUpperCase();
+      if (code === 'LOKA10') {
+        appliedCoupon = 'LOKA10';
+        showToast('تم تطبيق خصم 10% بنجاح 🎉');
+      } else {
+        appliedCoupon = '';
+        showToast('كود الخصم غير صحيح، جرب: LOKA10');
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      if (badge) badge.textContent = totalQty;
+
+      const box = document.getElementById('cart-items');
+      if (!box) return;
+
+      if (cart.length === 0) {
+        box.innerHTML = `<div class="text-center text-slate-400 font-bold py-10">السلة فارغة حالياً 🧸</div>`;
+      } else {
+        box.innerHTML = cart.map(item => `
+          <div class="flex items-center gap-3 bg-sky-50/70 rounded-2xl p-2.5 border border-sky-100">
+            <img src="${item.img}" class="w-14 h-14 rounded-xl object-cover" />
+            <div class="flex-1">
+              <div class="text-xs font-black text-slate-800">${item.name}</div>
+              <div class="text-xs font-bold text-sky-600">${item.price} ج.م</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white border border-sky-200 font-black text-xs cursor-pointer">-</button>
+              <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+              <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-white border border-sky-200 font-black text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const discount = appliedCoupon === 'LOKA10' ? Math.round(subtotal * 0.10) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById('cart-subtotal').textContent = `${subtotal} ج.م`;
+      document.getElementById('cart-discount').textContent = `${discount} ج.م`;
+      document.getElementById('cart-total').textContent = `${total} ج.م`;
+    }
+
+    function checkoutOrder() {
+      if (cart.length === 0) {
+        showToast('السلة فارغة! أضف لعبة أولاً');
+        return;
+      }
+      const studentName = (document.getElementById('student-name').value || '').trim();
+      const studentClass = (document.getElementById('student-class').value || '').trim();
+      if (!studentName || !studentClass) {
+        showToast('يرجى كتابة اسم الطالب واسم الكلاس المدرسي');
+        return;
+      }
+
+      const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const totalCost = cart.reduce((s, i) => s + (Number(i.costPrice || 0) * i.qty), 0);
+      const discount = appliedCoupon === 'LOKA10' ? Math.round(subtotal * 0.10) : 0;
+      const finalTotal = subtotal - discount;
+      const profit = finalTotal - totalCost;
+
+      const order = {
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        studentName,
+        studentClass,
+        items: cart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        total: finalTotal,
+        cost: totalCost,
+        profit,
+        status: 'قيد الانتظار',
+        date: new Date().toLocaleDateString('ar-EG')
+      };
+
+      orders.unshift(order);
+      saveStorage('loka_orders', orders);
+      cart = [];
+      appliedCoupon = '';
+      saveStorage('loka_cart', cart);
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-class').value = '';
+      document.getElementById('coupon-input').value = '';
+      renderCart();
+      toggleCart(false);
+      showToast(`تم تسجيل طلبك بنجاح رقم ${order.id} 🎉`);
+    }
+
+    // ====== Admin Auth ======
+    function openAdminLogin() {
+      if (isAdminLoggedIn) {
+        openAdminPanel();
+        return;
+      }
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user').value.trim();
+      const pass = document.getElementById('admin-pass').value.trim();
+      if (user === 'admin' && pass === 'loka2026') {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('loka_admin_auth', 'true');
+        closeAdminLogin();
+        openAdminPanel();
+      } else {
+        showToast('بيانات الدخول غير صحيحة!');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem('loka_admin_auth');
+      closeAdminPanel();
+      showToast('تم تسجيل الخروج من لوحة الإدارة');
+    }
+
+    function openAdminPanel() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      renderAdminDashboard();
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    // ====== Admin Image Upload & Compression ======
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('فشل قراءة الصورة'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ملف الصورة غير صالح'));
+          img.onload = () => {
+            try {
+              const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.max(1, Math.round(img.width * scale));
+              canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProductFiles(e) {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      for (const file of files) {
+        try {
+          const compressed = await compressImageFile(file);
+          uploadedProductImages.push(compressed);
+        } catch (err) {
+          showToast('تعذر تحميل إحدى الصور، يرجى تجربة صورة أخرى');
+        }
+      }
+      renderUploadedImagesPreview();
+      e.target.value = '';
+    }
+
+    function removeUploadedImage(idx) {
+      uploadedProductImages.splice(idx, 1);
+      renderUploadedImagesPreview();
+    }
+
+    function renderUploadedImagesPreview() {
+      const box = document.getElementById('prod-images-preview');
+      if (!box) return;
+      if (uploadedProductImages.length === 0) {
+        box.innerHTML = `<div class="text-[11px] text-slate-400 font-bold">لم يتم رفع صور من الجهاز بعد</div>`;
+        return;
+      }
+      box.innerHTML = uploadedProductImages.map((src, idx) => `
+        <div class="relative w-16 h-16 rounded-xl overflow-hidden border border-sky-200 shadow-sm">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeUploadedImage(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow cursor-pointer">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // ====== Admin Products CRUD ======
+    function openProductForm(editId = null) {
+      const form = document.getElementById('admin-product-form');
+      form.classList.remove('hidden');
+      if (editId) {
+        const p = PRODUCTS.find(x => x.id === editId);
+        if (!p) return;
+        document.getElementById('prod-form-title').textContent = `تعديل المنتج: ${p.name}`;
+        document.getElementById('prod-id').value = p.id;
+        document.getElementById('prod-name').value = p.name;
+        document.getElementById('prod-category').value = p.category;
+        document.getElementById('prod-age').value = p.age || '';
+        document.getElementById('prod-badge').value = p.badge || '';
+        document.getElementById('prod-cost').value = p.costPrice ?? '';
+        document.getElementById('prod-price').value = p.price;
+        document.getElementById('prod-oldprice').value = p.oldPrice || '';
+        document.getElementById('prod-desc').value = p.description || '';
+        const allImgs = (p.images && p.images.length ? p.images : []);
+        uploadedProductImages = allImgs.filter(src => src.startsWith('data:'));
+        const urlImgs = allImgs.filter(src => !src.startsWith('data:'));
+        document.getElementById('prod-images').value = urlImgs.join('\n');
+        renderUploadedImagesPreview();
+      } else {
+        document.getElementById('prod-form-title').textContent = 'إضافة منتج جديد';
+        form.reset();
+        document.getElementById('prod-id').value = '';
+        uploadedProductImages = [];
+        renderUploadedImagesPreview();
+      }
+      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeProductForm() {
+      document.getElementById('admin-product-form').classList.add('hidden');
+    }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('prod-id').value;
+      const imagesRaw = document.getElementById('prod-images').value;
+      const urlImages = imagesRaw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+      const images = [...uploadedProductImages, ...urlImages];
+
+      const payload = {
+        id: idVal || ('p' + Date.now()),
+        name: document.getElementById('prod-name').value.trim(),
+        category: document.getElementById('prod-category').value,
+        age: document.getElementById('prod-age').value.trim() || '4+',
+        badge: document.getElementById('prod-badge').value.trim(),
+        costPrice: Number(document.getElementById('prod-cost').value || 0),
+        price: Number(document.getElementById('prod-price').value || 0),
+        oldPrice: Number(document.getElementById('prod-oldprice').value || 0),
+        description: document.getElementById('prod-desc').value.trim(),
+        images
+      };
+
+      if (idVal) {
+        const idx = PRODUCTS.findIndex(x => x.id === idVal);
+        if (idx !== -1) PRODUCTS[idx] = payload;
+      } else {
+        PRODUCTS.unshift(payload);
+      }
+
+      if (saveStorage('loka_products', PRODUCTS)) {
+        closeProductForm();
+        renderAdminDashboard();
+        renderProducts();
+        showToast(idVal ? 'تم تعديل المنتج بنجاح ✅' : 'تمت إضافة المنتج بنجاح 🎉');
+      }
+    }
+
+    function deleteProduct(id) {
+      PRODUCTS = PRODUCTS.filter(x => x.id !== id);
+      saveStorage('loka_products', PRODUCTS);
+      renderAdminDashboard();
+      renderProducts();
+      showToast('تم حذف المنتج');
+    }
+
+    function executeOrder(id) {
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = 'تم التنفيذ';
+      saveStorage('loka_orders', orders);
+      renderAdminDashboard();
+      showToast(`تم تنفيذ الطلب ${o.id} بنجاح ✅`);
+    }
+
+    function renderAdminDashboard() {
+      // Stats
+      const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalCost = orders.reduce((s, o) => s + Number(o.cost || 0), 0);
+      const totalProfit = totalSales - totalCost;
+      const doneOrders = orders.filter(o => o.status === 'تم التنفيذ').length;
+
+      document.getElementById('stat-sales').textContent = `${totalSales} ج.م`;
+      document.getElementById('stat-cost').textContent = `${totalCost} ج.م`;
+      document.getElementById('stat-profit').textContent = `${totalProfit} ج.م`;
+      document.getElementById('stat-orders').textContent = `${doneOrders} / ${orders.length}`;
+      document.getElementById('admin-products-count').textContent = `${PRODUCTS.length} منتج`;
+
+      // Products Table
+      document.getElementById('admin-products-body').innerHTML = PRODUCTS.map(p => {
+        const profit = Number(p.price) - Number(p.costPrice || 0);
+        return `
+          <tr>
+            <td class="p-3 flex items-center gap-2">
+              <img src="${getPrimaryImg(p)}" class="w-10 h-10 rounded-lg object-cover border" />
+              <span>${p.name}</span>
+            </td>
+            <td class="p-3">${p.category}</td>
+            <td class="p-3 text-rose-600">${p.costPrice || 0} ج.م</td>
+            <td class="p-3 text-emerald-600">${p.price} ج.م</td>
+            <td class="p-3 text-sky-600">${profit} ج.م</td>
+            <td class="p-3 space-x-1 space-x-reverse">
+              <button onclick="openProductForm('${p.id}')" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200 cursor-pointer">تعديل</button>
+              <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-600 hover:bg-rose-200 cursor-pointer">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Orders Table
+      const ordersBody = document.getElementById('admin-orders-body');
+      if (orders.length === 0) {
+        ordersBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">لا توجد طلبات حتى الآن</td></tr>`;
+      } else {
+        ordersBody.innerHTML = orders.map(o => `
+          <tr>
+            <td class="p-3 font-mono">${o.id}</td>
+            <td class="p-3">${o.studentName}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700">${o.studentClass}</span></td>
+            <td class="p-3">${o.items.map(i => `${i.name} (×${i.qty})`).join('، ')}</td>
+            <td class="p-3">${o.total} ج.م</td>
+            <td class="p-3 text-emerald-600">${o.profit} ج.م</td>
+            <td class="p-3">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-black ${o.status === 'تم التنفيذ' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                ${o.status}
+              </span>
+            </td>
+            <td class="p-3">
+              ${o.status !== 'تم التنفيذ'
+                ? `<button onclick="executeOrder('${o.id}')" class="px-3 py-1 rounded-lg mint-gradient text-white cursor-pointer">تنفيذ الطلب</button>`
+                : `<span class="text-emerald-600">مكتمل ✅</span>`
+              }
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // ====== Init ======
+    function startDealCountdown() {
+      let totalSeconds = (5 * 3600) + (42 * 60) + 19;
+      setInterval(() => {
+        if (totalSeconds > 0) totalSeconds--;
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        const hEl = document.getElementById('deal-hours');
+        const mEl = document.getElementById('deal-mins');
+        const sEl = document.getElementById('deal-secs');
+        if (hEl) hEl.textContent = String(h).padStart(2, '0');
+        if (mEl) mEl.textContent = String(m).padStart(2, '0');
+        if (sEl) sEl.textContent = String(s).padStart(2, '0');
+      }, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryFilters();
+      renderProducts();
+      renderCart();
+      startDealCountdown();
+    });
+  </script>
+</body>
+</html>
